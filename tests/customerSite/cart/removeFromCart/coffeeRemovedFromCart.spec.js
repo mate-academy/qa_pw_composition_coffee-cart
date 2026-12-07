@@ -19,6 +19,6 @@ testParameters.forEach(({ coffee }) => {
     await cartPage.waitForLoading();
 
     await cartPage.cartList.clickCoffeeListItemRemoveAllButton(coffee);
-    await cartPage.assertNoCoffeeMessageIsVisible();
+    await cartPage.cartList.assertNoCoffeeMessageIsVisible();
   });
 });

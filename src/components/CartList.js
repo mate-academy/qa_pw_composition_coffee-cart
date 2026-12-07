@@ -5,6 +5,7 @@ export class CartList extends BaseComponent {
   constructor(page) {
     super(page);
     this.cartListLocator = page.getByRole('list').nth(1);
+    this.notCoffeeMessage = page.getByText('No coffee, go add some.');
   }
 
   coffeeItem(name) {
@@ -85,6 +86,12 @@ export class CartList extends BaseComponent {
     await test.step(`
         Assert the ${name} total cost has correct amount`, async () => {
       await expect(this.coffeeListItemTotalCostCell(name)).toContainText(text);
+    });
+  }
+
+  async assertNoCoffeeMessageIsVisible() {
+    await test.step(`Assert 'No coffee' message is visible`, async () => {
+      await expect(this.notCoffeeMessage).toBeVisible();
     });
   }
 }

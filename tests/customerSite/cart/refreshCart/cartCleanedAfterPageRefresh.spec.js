@@ -13,5 +13,5 @@ test('Cart cleaned after page refresh', async ({ cartPage, menuPage }) => {
   await cartPage.reload();
 
   await cartPage.cartList.assertCoffeeItemIsHidden(COFFEE_NAMES.cappuccino);
-  await cartPage.assertNoCoffeeMessageIsVisible();
+  await cartPage.cartList.assertNoCoffeeMessageIsVisible();
 });

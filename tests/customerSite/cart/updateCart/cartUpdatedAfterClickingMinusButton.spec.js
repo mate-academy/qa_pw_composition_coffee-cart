@@ -26,5 +26,5 @@ test('Cart updated correctly after clicking minus for drinks', async ({
   );
 
   await cartPage.cartList.assertCoffeeItemIsHidden(COFFEE_NAMES.cappuccino);
-  await cartPage.assertNoCoffeeMessageIsVisible();
+  await cartPage.cartList.assertNoCoffeeMessageIsVisible();
 });
